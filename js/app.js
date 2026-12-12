@@ -79,7 +79,7 @@ function renderHome() {
   requestAnimationFrame(() => drawPath(map));
   p.append(h(`<div class="src" style="margin-top:20px;text-align:center">教學內容依據滑板組織與運動醫學資料（每關「教練小抄」裡有出處）。<br>動作偵測是輔助，不能取代護具與真人教練。</div>`));
   milestone(sk);
-  const cn = $('.node.cur', map); if (cn && sessionStorage.getItem('sk_scrolled') !== cur.id) { sessionStorage.setItem('sk_scrolled', cur.id); setTimeout(() => cn.scrollIntoView({ block: 'center', behavior: 'smooth' }), 400); }
+  const cn = $('.node.cur', map); if (cn && sessionStorage.getItem('sk_scrolled') !== cur.id) { sessionStorage.setItem('sk_scrolled', cur.id); setTimeout(() => { if (cn.getBoundingClientRect().top > innerHeight * 0.75) cn.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 400); }
 }
 // 連續天數里程碑：只有里程碑那天才大慶祝（Duolingo 的做法：特別動畫留給里程碑）
 const MILESTONES = [3, 7, 14, 30, 50, 100, 365];
