@@ -1,5 +1,5 @@
 // 滑伴 · 離線快取（第一次打開後，課程與 3D 教練不用網路也能用）
-const V = 'huaban-v2';
+const V = 'huaban-v3';
 const CORE = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'js/app.js', 'js/skills.js', 'js/motions.js', 'js/rig.js', 'js/avatar.js', 'js/voice.js',
   'js/campage.js', 'js/coach.js', 'js/pose.js', 'js/ridepage.js', 'js/imu.js', 'js/analyze.js',
   'vendor/three/three.module.js', 'vendor/three/OrbitControls.js', 'icons/icon-192.png'];
@@ -13,6 +13,9 @@ self.addEventListener('fetch', (e) => {
   if (big) {
     e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request).then((res) => { const cp = res.clone(); caches.open(V).then((c) => c.put(e.request, cp)); return res; })));
   } else {
-    e.respondWith(fetch(e.request).then((res) => { const cp = res.clone(); caches.open(V).then((c) => c.put(e.request, cp)); return res; }).catch(() => caches.match(e.request)));
+    // 網路 3 秒沒回應就先用快取（滑板場訊號差時也能立刻打開），網路回來後背景更新
+    const net = fetch(e.request).then((res) => { if (res.ok) { const cp = res.clone(); caches.open(V).then((c) => c.put(e.request, cp)); } return res; });
+    const slow = new Promise((ok) => setTimeout(ok, 3000)).then(() => caches.match(e.request)).then((r) => r || net);
+    e.respondWith(Promise.race([net.catch(() => caches.match(e.request)), slow]));
   }
 });
