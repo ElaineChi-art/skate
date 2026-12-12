@@ -253,7 +253,7 @@ function renderMe(sub) {
 }
 
 // ── 啟動 ──
-let lastHash = '';
+let lastHash = null;
 const route = () => {
   if (location.hash === lastHash) return;
   const [pg, arg] = (location.hash.slice(1) || 'home').split('/');

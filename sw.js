@@ -1,5 +1,5 @@
 // 滑伴 · 離線快取（第一次打開後，課程與 3D 教練不用網路也能用）
-const V = 'huaban-v1';
+const V = 'huaban-v2';
 const CORE = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'js/app.js', 'js/skills.js', 'js/motions.js', 'js/rig.js', 'js/avatar.js', 'js/voice.js',
   'js/campage.js', 'js/coach.js', 'js/pose.js', 'js/ridepage.js', 'js/imu.js', 'js/analyze.js',
   'vendor/three/three.module.js', 'vendor/three/OrbitControls.js', 'icons/icon-192.png'];
