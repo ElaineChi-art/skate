@@ -1,0 +1,5 @@
+第三方元件授權
+- three.js r169（MIT）© three.js authors — vendor/three/LICENSE-three.txt
+- MediaPipe Tasks Vision 與 Pose Landmarker 模型（Apache License 2.0）© Google — https://github.com/google-ai-edge/mediapipe
+App 程式碼、3D 教練人偶與動作關鍵影格為本專案自製。
+教學內容依據的資料來源列於 App「我的 → 資料來源」與 js/skills.js。
