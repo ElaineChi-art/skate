@@ -23,7 +23,7 @@ const TIPS = {
 
 export async function render(page, skillId, app) {
   const focus = ['push', 'brake', 'carve'].includes(skillId) ? skillId : 'free';
-  let mission = MISSIONS.find((m) => m.for.includes(focus) && m.id !== 'free') || MISSIONS[0];
+  let mission = MISSIONS.find((m) => m.id === app.mission) || MISSIONS.find((m) => m.for.includes(focus) && m.id !== 'free') || MISSIONS[0];
   page.innerHTML = '';
   const el = h(`<div class="ride">
     <div class="hello" style="text-align:left"><div><h1>陪滑</h1><div class="sub">手機放口袋・戴耳機・教練用說的陪你練</div></div><span class="badge">實驗性</span></div>
@@ -52,6 +52,7 @@ export async function render(page, skillId, app) {
     if (mission.steps) pct = Math.min(1, (stepState.done || 0) / 3);
     $('#mis').innerHTML = `<div class="h"><span>🎯 ${mission.name}</span><span>${pct == null ? '' : Math.round(pct * 100) + '%'}</span></div><div class="lab" style="margin-top:4px">${mission.desc}</div>${pct == null ? '' : `<div class="p"><i style="width:${pct * 100}%"></i></div>`}`;
     el.querySelectorAll('[data-m]').forEach((b) => b.classList.toggle('on', b.dataset.m === mission.id));
+    if (pct != null) app.onMission?.(mission.id, pct);
     if (pct >= 1 && !mission._done) { mission._done = true; voice.say(`任務完成：${mission.name}，太棒了`, { force: true, urgent: true }); }
   };
   el.querySelectorAll('[data-m]').forEach((b) => b.onclick = () => { mission = MISSIONS.find((m) => m.id === b.dataset.m); mission._done = false; paintMission(sensor?.stats); });

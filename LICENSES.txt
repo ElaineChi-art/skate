@@ -1,5 +1,5 @@
 第三方元件授權
 - three.js r169（MIT）© three.js authors — vendor/three/LICENSE-three.txt
-- MediaPipe Tasks Vision 與 Pose Landmarker 模型（Apache License 2.0）© Google — https://github.com/google-ai-edge/mediapipe
-App 程式碼、3D 教練人偶與動作關鍵影格為本專案自製。
+- MediaPipe Tasks Vision、Pose Landmarker 與 EfficientDet-Lite0 物件偵測模型（Apache License 2.0）© Google — https://github.com/google-ai-edge/mediapipe ；模型來源 https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/int8/1/efficientdet_lite0.tflite
+App 程式碼、3D 教練人偶、動作關鍵影格、遊戲畫面與音效（Web Audio 即時合成）為本專案自製。
 教學內容依據的資料來源列於 App「我的 → 資料來源」與 js/skills.js。

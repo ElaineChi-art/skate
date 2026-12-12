@@ -57,7 +57,7 @@ export async function render(page, id, app) {
     skill = camSkills().find((s) => s.id === sid) || skill; paintPlace();
     coach = new Coach(skill, {
       onCue: (t, kind) => { const c = $('#cue'); c.textContent = t; c.className = kind === 'good' ? 'good' : ''; },
-      onRep: (n, info) => { $('#rn').textContent = n; },
+      onRep: (n, info) => { $('#rn').textContent = n; app.onRep?.(n, skill.id); },
       onMeters: (res) => paintMeters(res),
     });
     $('#reps').classList.toggle('hidden', !skill.drill);
@@ -145,7 +145,7 @@ export async function render(page, id, app) {
   };
   $('#stop').onclick = () => {
     if (coach && coach.reps) app.logSession('cam', `${skill.name} ${coach.reps} ${skill.drill?.label || '次'}`);
-    stopAll(); app.go('skill', skill.id);
+    stopAll(); app.exit ? app.exit() : app.go('skill', skill.id);
   };
   // ── 分析影片 ──
   const pickFile = () => $('#fi').click();
