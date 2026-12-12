@@ -261,4 +261,5 @@ const route = () => {
 };
 addEventListener('hashchange', route);
 route();
+window.__skOK?.();
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('./sw.js');
